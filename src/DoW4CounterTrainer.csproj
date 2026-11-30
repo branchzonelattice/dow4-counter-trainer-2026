@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>DoW4CounterTrainer</RootNamespace>
+    <AssemblyName>DoW4CounterTrainer</AssemblyName>
+    <Authors>DoW4Trainer Contributors</Authors>
+    <Company>DoW4Trainer Contributors</Company>
+    <Version>1.0.0</Version>
+    <Description>Read-only practice tool for Dawn of War IV: counter matrix, build timer and resource tracker.</Description>
+  </PropertyGroup>
+
+</Project>

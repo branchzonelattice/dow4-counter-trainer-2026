@@ -1,0 +1,126 @@
+<Window x:Class="DoW4CounterTrainer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DoW IV Counter Trainer"
+        Height="700" Width="960"
+        Background="#121417"
+        Foreground="#E6E6E6"
+        FontFamily="Segoe UI"
+        WindowStartupLocation="CenterScreen"
+        Closed="Window_Closed">
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="26" />
+        </Grid.RowDefinitions>
+
+        <TabControl x:Name="MainTabControl" Grid.Row="0">
+
+            <TabItem Header="Counter Matrix">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="44" />
+                        <RowDefinition Height="44" />
+                        <RowDefinition Height="48" />
+                        <RowDefinition Height="190" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal">
+                        <TextBlock Text="Player faction:"
+                                   Width="150"
+                                   VerticalAlignment="Center" />
+                        <ComboBox x:Name="PlayerFactionComboBox"
+                                  Width="220"
+                                  SelectionChanged="PlayerFactionComboBox_SelectionChanged" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal">
+                        <TextBlock Text="Enemy unit:"
+                                   Width="150"
+                                   VerticalAlignment="Center" />
+                        <ComboBox x:Name="EnemyUnitComboBox"
+                                  Width="220"
+                                  IsEditable="True" />
+                    </StackPanel>
+
+                    <Button x:Name="FindCounterButton"
+                            Grid.Row="2"
+                            Content="Find counter"
+                            Width="160"
+                            HorizontalAlignment="Left"
+                            Click="FindCounterButton_Click" />
+
+                    <TextBlock x:Name="CounterResultTextBlock"
+                               Grid.Row="3"
+                               Text="Counter result will appear here."
+                               TextWrapping="Wrap"
+                               FontSize="13" />
+
+                    <TextBlock Grid.Row="4"
+                               Text="Counter entries live in CounterDatabase. Add new units there and rebuild the practice tool."
+                               TextWrapping="Wrap"
+                               Opacity="0.6" />
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Build Timer">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="44" />
+                        <RowDefinition Height="44" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="150" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal">
+                        <TextBlock Text="Build order:"
+                                   Width="110"
+                                   VerticalAlignment="Center" />
+                        <ComboBox x:Name="BuildOrderComboBox"
+                                  Width="260"
+                                  Margin="0,0,10,0"
+                                  SelectionChanged="BuildOrderComboBox_SelectionChanged" />
+                        <Button x:Name="StartTimerButton"
+                                Content="Start timer"
+                                Width="130"
+                                Margin="0,0,10,0"
+                                Click="StartTimerButton_Click" />
+                        <Button x:Name="StopTimerButton"
+                                Content="Stop timer"
+                                Width="120"
+                                Click="StopTimerButton_Click" />
+                    </StackPanel>
+
+                    <TextBlock x:Name="TimerStatusTextBlock"
+                               Grid.Row="1"
+                               Text="Timer is idle."
+                               VerticalAlignment="Center" />
+
+                    <DataGrid x:Name="BuildStepsDataGrid"
+                              Grid.Row="2"
+                              IsReadOnly="True"
+                              Margin="0,4,0,10">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Time (s)" Binding="{Binding TimeSeconds}" Width="100" />
+                            <DataGridTextColumn Header="Action" Binding="{Binding Action}" Width="260" />
+                            <DataGridTextColumn Header="Resources" Binding="{Binding Resources}" Width="300" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBox x:Name="StepLogTextBox"
+                             Grid.Row="3"
+                             IsReadOnly="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Visible" />
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+
+        <TextBlock Grid.Row="1"
+                   Text="Read-only practice tool · counter data from faction deep dives and community testing"
+                   Opacity="0.6" />
+    </Grid>
+</Window>
